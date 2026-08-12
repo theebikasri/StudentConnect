@@ -1,14 +1,14 @@
 # StudentConnect
 
 ## Overview
-StudentConnect is a web-based campus committee management and student concern tracking platform. It facilitates seamless communication between students, department representatives, and committee supervisors. Students can submit concerns across various categories, track resolution statuses in real time, view meal schedules, and submit feedback. Representatives and committee admins can review incoming issues, assign leadership roles, broadcast announcements, and monitor resolution statistics.
+StudentConnect is a web-based campus committee Hostel management and student concern tracking platform. It facilitates seamless communication between students, department representatives and committee supervisors. Students can submit concerns across various categories, track resolution statuses in real time, view meal schedules and submit feedback. Representatives and committee admins can review incoming issues, assign leadership roles, broadcast announcements and monitor resolution statistics.
 
 ## Features
 
-- Role-based Authentication: Secure access for Students, Representatives, and Committee Admins.
+- Role-based Authentication: Secure access for Students, Representatives and Hostel Committee Admins.
 - Student Concern Reporting: Categorized concern submission with anonymous reporting options and real-time status updates (Pending, In Progress, Resolved).
-- Representative Directory & Dashboard: Assigned department representatives can view category-specific concerns, update statuses, and submit response messages.
-- Committee Admin Portal: Centralized supervisor dashboard providing aggregate metrics, student user management, role assignments, concern oversight, and feedback tracking.
+- Representative Directory & Dashboard: Assigned department representatives can view category-specific concerns, update statuses and submit response messages.
+- Committee Admin Portal: Centralized supervisor dashboard providing aggregate metrics, student user management, role assignments, concern oversight and feedback tracking.
 - Campus Announcements: Administrative module for broadcasting system-wide notifications to campus members.
 - Meal Schedules & Ratings: Features for viewing daily/weekly meal menus and submitting feedback.
 
@@ -176,9 +176,9 @@ VITE_API_URL=http://localhost:5000/api
    - Access the Representative Dashboard to view concerns filed under assigned categories.
    - Update concern status (In Progress, Resolved) and attach response notes.
 
-3. Committee Admin Access:
+3. Hostel Committee Admin Access:
    - Sign in at `/admin/login`.
-   - Access aggregate concern metrics, total student registrations, and active representative numbers.
+   - Access aggregate concern metrics, total student registrations and active representative numbers.
    - Assign roles (Secretary, Joint Secretary, Mess Rep, Cleanliness Rep) to registered users.
    - Broadcast system notifications and inspect overall feedback.
 
