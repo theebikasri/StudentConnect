@@ -47,20 +47,30 @@ if (process.env.NODE_ENV !== 'production') {
   });
 }
 
-// Step 6: Use Routes
-app.use("/api/auth", authRoutes); // All auth routes will start with /api/auth
-app.use("/api/menu", menuRoutes); // All menu routes will start with /api/menu
-app.use("/api/ratings", ratingRoutes); // All rating routes will start with /api/ratings
-app.use("/api/admin", adminRoutes); // All admin routes will start with /api/admin
-app.use("/api/student", studentRoutes); // All student routes will start with /api/student
-app.use("/api/complaints", studentRoutes); // Alias for complaint routes
-app.use("/api/representatives", studentRoutes); // Alias for representative directory
-app.use("/api/rep", studentRoutes); // Alias for representative dashboard routes
+// Step 6: Use Routes (with /api prefix and direct aliases)
+app.use("/api/auth", authRoutes);
+app.use("/api/menu", menuRoutes);
+app.use("/api/ratings", ratingRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/student", studentRoutes);
+app.use("/api/complaints", studentRoutes);
+app.use("/api/representatives", studentRoutes);
+app.use("/api/rep", studentRoutes);
+
+// Direct route aliases (to handle calls without /api prefix smoothly)
+app.use("/auth", authRoutes);
+app.use("/menu", menuRoutes);
+app.use("/ratings", ratingRoutes);
+app.use("/admin", adminRoutes);
+app.use("/student", studentRoutes);
+app.use("/complaints", studentRoutes);
+app.use("/representatives", studentRoutes);
+app.use("/rep", studentRoutes);
 
 // Step 7: Test Route - Check if server is working
 app.get("/", (req, res) => {
   res.json({
-    message: "🎉 SmartMess Backend is Running!",
+    message: "StudentConnect Backend is Running!",
     timestamp: new Date().toLocaleString(),
   });
 });

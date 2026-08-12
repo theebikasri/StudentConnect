@@ -2,20 +2,25 @@ import axios from "axios";
 
 // Determine API URL based on environment
 const getApiUrl = () => {
-  // Check for Vite environment variable first
-  if (import.meta.env.VITE_API_URL) {
-    // Ensure URL ends with /api
-    const url = import.meta.env.VITE_API_URL;
-    return url.endsWith('/api') ? url : `${url}/api`;
+  let url = import.meta.env.VITE_API_URL;
+
+  if (!url) {
+    if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+      url = 'https://studentconnect-backend-udbf.onrender.com/api';
+    } else {
+      url = 'http://localhost:5000/api';
+    }
   }
-  
-  // Production fallback - detect if NOT running locally
-  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
-    return 'https://studentconnect-backend-udbf.onrender.com/api';
+
+  // Normalize URL formatting
+  url = url.trim().replace(/\/+$/, '');
+
+  // Ensure URL ends with /api
+  if (!url.endsWith('/api')) {
+    url += '/api';
   }
-  
-  // Local development fallback
-  return 'http://localhost:5000/api';
+
+  return url;
 };
 
 const API_BASE_URL = getApiUrl();
