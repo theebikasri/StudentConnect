@@ -4,12 +4,14 @@ import axios from "axios";
 const getApiUrl = () => {
   // Check for Vite environment variable first
   if (import.meta.env.VITE_API_URL) {
-    return import.meta.env.VITE_API_URL;
+    // Ensure URL ends with /api
+    const url = import.meta.env.VITE_API_URL;
+    return url.endsWith('/api') ? url : `${url}/api`;
   }
   
-  // Production fallback - detect if running on Vercel
-  if (typeof window !== 'undefined' && window.location.hostname.includes('vercel.app')) {
-    return 'https://studentconnect-backend.onrender.com/api';
+  // Production fallback - detect if NOT running locally
+  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+    return 'https://studentconnect-backend-udbf.onrender.com/api';
   }
   
   // Local development fallback
