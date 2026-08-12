@@ -275,8 +275,9 @@ const submitComplaint = async (req, res) => {
     const supabase = getSupabaseAdmin();
     
     const { studentId, category, department, subject, description, priority, is_anonymous, meal_type, issue_date } = req.body;
+    const effectiveStudentId = studentId || req.user?.id;
     
-    if (!studentId || !description) {
+    if (!effectiveStudentId || !description) {
       return res.status(400).json({
         success: false,
         message: 'studentId and description are required'
@@ -293,6 +294,10 @@ const submitComplaint = async (req, res) => {
     const formattedMealType = meal_type || 'other';
     const formattedIssueDate = issue_date || new Date().toISOString().split('T')[0];
     
+    // Normalize category to prevent legacy DB CHECK constraint violations if active
+    const allowedLegacyCategories = ['food_quality', 'hygiene', 'service', 'quantity', 'other'];
+    const safeCategory = (category && allowedLegacyCategories.includes(category)) ? category : 'other';
+
     let imageUrl = null;
     if (req.file) {
       const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
@@ -355,8 +360,8 @@ const submitComplaint = async (req, res) => {
     const { data: newComplaint, error: insertError } = await supabase
       .from('complaints')
       .insert([{
-        student_id: studentId,
-        category: category || issueDepartment,
+        student_id: effectiveStudentId,
+        category: safeCategory,
         department: issueDepartment,
         subject: formattedSubject,
         description,
